@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         String    @default("USER") // "USER" | "ADMIN"
+  createdAt    DateTime  @default(now())
+  profiles     Profile[]
+  comments     Comment[]
+}
+
+model Profile {
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  avatarColor  String         @default("#E50914")
+  isKids       Boolean        @default(false)
+  createdAt    DateTime       @default(now())
+  history      WatchHistory[]
+  watchlist    Watchlist[]
+}
+
+model MediaItem {
+  id              String         @id @default(cuid())
+  tmdbId          Int
+  mediaType       String         // "movie" | "tv"
+  title           String
+  originalTitle   String?
+  overview        String?
+  posterUrl       String?
+  backdropUrl     String?
+  releaseYear     Int?
+  rating          Float?
+  durationMinutes Int?
+  genresJson      String         @default("[]") // JSON array of genre strings
+  isFeatured      Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  sources         MediaSource[]
+  history         WatchHistory[]
+  watchlist       Watchlist[]
+  comments        Comment[]
+
+  @@unique([tmdbId, mediaType])
+}
+
+model Comment {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaId   String
+  media     MediaItem @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  rating    Int       @default(5)
+  content   String
+  createdAt DateTime  @default(now())
+}
+
+model SourceProvider {
+  id           String        @id @default(cuid())
+  name         String        @unique
+  adapterType  String        // "builtin_4k" | "internet_archive" | "custom_json"
+  baseUrl      String?
+  priority     Int           @default(10)
+  enabled      Boolean       @default(true)
+  lastSyncedAt DateTime?
+  createdAt    DateTime      @default(now())
+  sources      MediaSource[]
+}
+
+model MediaSource {
+  id            String         @id @default(cuid())
+  mediaId       String
+  media         MediaItem      @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  providerId    String
+  provider      SourceProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  season        Int            @default(0)
+  episode       Int            @default(0)
+  serverLabel   String
+  quality       String         // "4K" | "1080p" | "720p" | "Auto"
+  language      String         // "Vietsub" | "Thuyết minh" | "Original"
+  streamUrl     String
+  streamType    String         // "hls" | "dash" | "mp4"
+  subtitlesJson String         @default("[]")
+  introStartSec Int?
+  introEndSec   Int?
+  isHealthy     Boolean        @default(true)
+  updatedAt     DateTime       @updatedAt
+
+  @@unique([mediaId, providerId, season, episode, serverLabel])
+}
+
+model WatchHistory {
+  id              String    @id @default(cuid())
+  profileId       String
+  profile         Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  mediaId         String
+  media           MediaItem @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  season          Int       @default(0)
+  episode         Int       @default(0)
+  positionSeconds Int       @default(0)
+  durationSeconds Int       @default(0)
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([profileId, mediaId, season, episode])
+}
+
+model Watchlist {
+  id        String    @id @default(cuid())
+  profileId String
+  profile   Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  mediaId   String
+  media     MediaItem @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@unique([profileId, mediaId])
+}

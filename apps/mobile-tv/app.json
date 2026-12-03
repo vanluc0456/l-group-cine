@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "L Cine",
+    "slug": "cineflow",
+    "version": "1.2.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.lcine.tv",
+      "versionCode": 12,
+      "adaptiveIcon": {
+        "backgroundColor": "#090B10"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.cineflow.mobile",
+      "supportsTablet": true
+    }
+  }
+}

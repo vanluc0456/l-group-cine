@@ -1,0 +1,23 @@
+{
+  "name": "cineflow",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w @cineflow/api\" \"npm run dev -w @cineflow/web\"",
+    "dev:api": "npm run dev -w @cineflow/api",
+    "dev:web": "npm run dev -w @cineflow/web",
+    "dev:mobile-tv": "npm run start -w @cineflow/mobile-tv",
+    "build": "npm run build -w @cineflow/shared-types && npm run build -w @cineflow/api-client && npm run build -w @cineflow/api && npm run build -w @cineflow/web",
+    "test": "npm run test -w @cineflow/api",
+    "typecheck": "npm run typecheck -w @cineflow/shared-types && npm run typecheck -w @cineflow/api-client && npm run typecheck -w @cineflow/api && npm run typecheck -w @cineflow/web && npm run typecheck -w @cineflow/mobile-tv",
+    "db:setup": "npm run db:push -w @cineflow/api && npm run db:seed -w @cineflow/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
