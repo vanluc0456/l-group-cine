@@ -10,18 +10,16 @@ services:
     runtime: node
     plan: free
     buildCommand: >-
-      npm install &&
+      npm install --include=dev &&
       npm run build -w @cineflow/shared-types &&
       npm run build -w @cineflow/api-client &&
       cd apps/api &&
       npx prisma generate --schema=prisma/schema.postgres.prisma &&
       npx prisma db push --schema=prisma/schema.postgres.prisma --skip-generate &&
       npm run build
-    startCommand: cd apps/api && npm start
+    startCommand: cd apps/api && NODE_ENV=production npm start
     healthCheckPath: /health
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: CORS_ORIGIN
         value: "*"
       - key: JWT_SECRET
