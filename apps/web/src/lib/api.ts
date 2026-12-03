@@ -13,9 +13,19 @@ export const apiClient = new CineFlowClient({
   getToken: getStoredToken,
 });
 
+const DIRECT_IMAGE_HOSTS = ['phimimg.com', 'i.ytimg.com', 'img.youtube.com', 'archive.org'];
+
 export function proxyImageUrl(url?: string | null): string {
   if (!url) return '';
   if (url.startsWith('/') || url.startsWith('data:')) return url;
+  try {
+    const host = new URL(url).hostname;
+    if (DIRECT_IMAGE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) {
+      return url;
+    }
+  } catch {
+    return url;
+  }
   return `${API_BASE_URL}/api/proxy/image?url=${encodeURIComponent(url)}`;
 }
 

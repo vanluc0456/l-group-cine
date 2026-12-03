@@ -32,8 +32,15 @@ async function fetchTasteDiveTitles(query: string, mediaType: string): Promise<s
   }
 }
 
+let homeCache: { expiresAt: number; payload: unknown } | null = null;
+const HOME_CACHE_TTL_MS = 5 * 60 * 1000;
+
 export async function catalogRoutes(app: FastifyInstance) {
-  app.get('/api/catalog/home', async () => {
+  app.get('/api/catalog/home', async (_request, reply) => {
+    reply.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    if (process.env.NODE_ENV !== 'test' && homeCache && Date.now() < homeCache.expiresAt) {
+      return homeCache.payload;
+    }
     const allMedia = await prisma.mediaItem.findMany({
       include: {
         sources: {
@@ -101,7 +108,7 @@ export async function catalogRoutes(app: FastifyInstance) {
         ? vsmovMenusRes.value
         : { genres: [], countries: [], years: [] };
 
-    return {
+    const payload = {
       featured: featured.length ? featured : trending.slice(0, 3),
       trending,
       movies: vsmovSingle.length ? vsmovSingle : movies,
@@ -114,6 +121,11 @@ export async function catalogRoutes(app: FastifyInstance) {
       genres,
       vsmovMenus,
     };
+
+    if (process.env.NODE_ENV !== 'test') {
+      homeCache = { expiresAt: Date.now() + HOME_CACHE_TTL_MS, payload };
+    }
+    return payload;
   });
 
   app.get('/api/catalog', async (request) => {

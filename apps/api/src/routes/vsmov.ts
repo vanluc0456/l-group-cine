@@ -35,6 +35,17 @@ interface MenusCache {
 }
 
 let menusCache: MenusCache | null = null;
+const listCache = new Map<string, { expiresAt: number; data: unknown }>();
+const detailCache = new Map<string, { expiresAt: number; data: MediaItemDTO }>();
+const VSMOV_CACHE_TTL_MS = 3 * 60 * 1000;
+
+function setBoundedCache<T>(map: Map<string, { expiresAt: number; data: T }>, key: string, data: T) {
+  if (map.size >= 100) {
+    const oldest = map.keys().next().value;
+    if (oldest !== undefined) map.delete(oldest);
+  }
+  map.set(key, { expiresAt: Date.now() + VSMOV_CACHE_TTL_MS, data });
+}
 
 function normalizeTitleKey(title?: string, year?: number | null): string {
   const base = (title || '')
@@ -225,6 +236,15 @@ export async function fetchVsmovList(params: {
   const page = Math.max(1, params.page || 1);
   const limit = Math.min(48, Math.max(1, params.limit || 24));
 
+  const cacheKey = JSON.stringify({ ...params, mode, page, limit });
+  const cached = listCache.get(cacheKey);
+  if (cached && Date.now() < cached.expiresAt) {
+    return cached.data as {
+      items: MediaItemDTO[];
+      pagination: { totalItems: number; totalItemsPerPage: number; currentPage: number; totalPages: number };
+    };
+  }
+
   const phimData = await fetchFromPhimApi({ ...params, mode, page, limit }).catch(() => ({
     items: [] as MediaItemDTO[],
     totalItems: 0,
@@ -239,7 +259,7 @@ export async function fetchVsmovList(params: {
     merged.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
   }
 
-  return {
+  const result = {
     items: merged,
     pagination: {
       totalItems: Math.max(phimData.totalItems, merged.length),
@@ -248,6 +268,8 @@ export async function fetchVsmovList(params: {
       totalPages: Math.max(phimData.totalPages, 1),
     },
   };
+  if (merged.length > 0) setBoundedCache(listCache, cacheKey, result);
+  return result;
 }
 
 async function fetchMovieDetailFromHost(
@@ -354,7 +376,13 @@ async function fetchMovieDetailFromHost(
 }
 
 export async function fetchVsmovDetailBySlug(slug: string): Promise<MediaItemDTO | null> {
-  return fetchMovieDetailFromHost(PHIM_API, slug, 'primary');
+  const cached = detailCache.get(slug);
+  if (cached && Date.now() < cached.expiresAt) {
+    return cached.data;
+  }
+  const detail = await fetchMovieDetailFromHost(PHIM_API, slug, 'primary');
+  if (detail) setBoundedCache(detailCache, slug, detail);
+  return detail;
 }
 
 export async function vsmovRoutes(app: FastifyInstance) {
