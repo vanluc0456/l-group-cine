@@ -91,7 +91,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/5 py-4 text-center text-[11px] text-slate-500">
-        L Cine — Trải nghiệm xem phim thuần Việt, không quảng cáo.
+        Rạp Phim 4K — Design by Văn Lực • Trải nghiệm xem phim thuần Việt, không quảng cáo.
       </div>
     </footer>
   );
