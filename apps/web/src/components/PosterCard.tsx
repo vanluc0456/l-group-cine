@@ -9,6 +9,7 @@ import { proxyImageUrl } from '@/lib/api';
 interface PosterCardProps {
   media: MediaItemDTO;
   rank?: number;
+  fluid?: boolean;
 }
 
 const RANK_PALETTES = [
@@ -19,7 +20,7 @@ const RANK_PALETTES = [
   'from-cyan-950/95 to-[#141821]',
 ];
 
-export function PosterCard({ media, rank }: PosterCardProps) {
+export function PosterCard({ media, rank, fluid = false }: PosterCardProps) {
   const [imgError, setImgError] = useState(false);
   const has4K = media.sources?.some((s) => s.quality === '4K');
   const isLive = media.title.startsWith('[Live TV]');
@@ -27,7 +28,13 @@ export function PosterCard({ media, rank }: PosterCardProps) {
     typeof rank === 'number' ? RANK_PALETTES[(rank - 1) % RANK_PALETTES.length] : '';
 
   return (
-    <div className="group relative w-[128px] shrink-0 snap-start sm:w-[156px] md:w-[176px] lg:w-[195px] 2xl:w-[220px]">
+    <div
+      className={`group relative ${
+        fluid
+          ? 'w-full'
+          : 'w-[128px] shrink-0 snap-start sm:w-[156px] md:w-[176px] lg:w-[195px] 2xl:w-[220px]'
+      }`}
+    >
       <Link href={`/watch/${media.id}`} className="block">
         <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-[#141821] ring-1 ring-white/10 transition duration-200 group-hover:ring-[#00CC4C]">
           {(media.posterUrl || media.backdropUrl) && !imgError ? (
