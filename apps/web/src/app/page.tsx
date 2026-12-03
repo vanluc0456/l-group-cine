@@ -87,7 +87,7 @@ export default function HomePage() {
         {((data.vsmovMenus?.genres?.length ?? 0) > 0 || data.genres.length > 0) && (
           <section className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
             <Link
-              href="/vsmov"
+              href="/kho-phim"
               className="shrink-0 rounded-md bg-[#00CC4C] px-3.5 py-1.5 text-xs font-extrabold text-black"
             >
               Toàn bộ kho phim (21.800+)
@@ -96,7 +96,7 @@ export default function HomePage() {
               ? data.vsmovMenus.genres.map((g) => (
                   <Link
                     key={g.slug}
-                    href={`/vsmov?mode=genre&slug=${encodeURIComponent(g.slug)}&title=${encodeURIComponent(g.name)}`}
+                    href={`/kho-phim?mode=genre&slug=${encodeURIComponent(g.slug)}&title=${encodeURIComponent(g.name)}`}
                     className="shrink-0 rounded-md border border-white/10 bg-[#181C24] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#00CC4C] hover:text-white"
                   >
                     {g.name}
@@ -140,7 +140,7 @@ export default function HomePage() {
         {data.vsmov?.length > 0 && (
           <PosterRow
             title="Phim Mới Cập Nhật"
-            href="/vsmov?mode=home&title=Phim%20M%E1%BB%9Bi%20C%E1%BA%ADp%20Nh%E1%BA%ADt"
+            href="/kho-phim?mode=home&title=Phim%20M%E1%BB%9Bi%20C%E1%BA%ADp%20Nh%E1%BA%ADt"
             items={data.vsmov}
           />
         )}
@@ -148,7 +148,7 @@ export default function HomePage() {
         {/* Phim Lẻ (API type=single) */}
         <PosterRow
           title="Phim Lẻ Tuyển Chọn"
-          href="/vsmov?mode=list&slug=phim-moi-cap-nhat&type=single&title=Phim%20L%E1%BA%BB"
+          href="/kho-phim?mode=list&slug=phim-moi-cap-nhat&type=single&title=Phim%20L%E1%BA%BB"
           items={(data.movies?.length ? data.movies : data.trending).slice(0, 10)}
           ranked
         />
@@ -157,7 +157,7 @@ export default function HomePage() {
         {data.series.length > 0 && (
           <PosterRow
             title="Phim Bộ Đang Hot"
-            href="/vsmov?mode=list&slug=phim-moi-cap-nhat&type=series&title=Phim%20B%E1%BB%99"
+            href="/kho-phim?mode=list&slug=phim-moi-cap-nhat&type=series&title=Phim%20B%E1%BB%99"
             items={data.series}
           />
         )}
@@ -166,7 +166,7 @@ export default function HomePage() {
         {data.anime?.length > 0 && (
           <PosterRow
             title="Hoạt Hình & Anime"
-            href="/vsmov?mode=list&slug=hoat-hinh&title=Ho%E1%BA%A1t%20H%C3%ACnh"
+            href="/kho-phim?mode=list&slug=hoat-hinh&title=Ho%E1%BA%A1t%20H%C3%ACnh"
             items={data.anime}
           />
         )}
@@ -175,7 +175,7 @@ export default function HomePage() {
         {data.vsmovSubteam && data.vsmovSubteam.length > 0 && (
           <PosterRow
             title="Subteam Độc Quyền"
-            href="/vsmov?mode=list&slug=subteam&title=Subteam"
+            href="/kho-phim?mode=list&slug=subteam&title=Subteam"
             items={data.vsmovSubteam}
           />
         )}

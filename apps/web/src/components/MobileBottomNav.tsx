@@ -20,10 +20,10 @@ export function MobileBottomNav() {
       active: pathname === '/',
     },
     {
-      href: '/vsmov',
+      href: '/kho-phim',
       label: 'Kho phim',
       icon: Compass,
-      active: pathname.startsWith('/vsmov'),
+      active: pathname.startsWith('/kho-phim'),
     },
     {
       href: '/browse?genre=Truy%E1%BB%81n%20h%C3%ACnh%20tr%E1%BB%B1c%20tuy%E1%BA%BFn',

@@ -97,8 +97,8 @@ export function SearchAutocomplete({
     onNavigate?.();
     router.push(
       q
-        ? `/vsmov?mode=search&q=${encodeURIComponent(q)}&title=${encodeURIComponent(`Tìm: ${q}`)}`
-        : '/vsmov',
+        ? `/kho-phim?mode=search&q=${encodeURIComponent(q)}&title=${encodeURIComponent(`Tìm: ${q}`)}`
+        : '/kho-phim',
     );
   };
 

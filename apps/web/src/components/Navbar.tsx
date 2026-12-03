@@ -159,19 +159,19 @@ export function Navbar() {
             Trang chủ
           </Link>
           <Link
-            href="/vsmov?mode=list&slug=phim-le&title=Phim%20L%E1%BA%BB"
+            href="/kho-phim?mode=list&slug=phim-le&title=Phim%20L%E1%BA%BB"
             className="shrink-0 rounded-lg px-3 py-1.5 text-slate-200 transition hover:bg-white/5 hover:text-white"
           >
             Phim Lẻ
           </Link>
           <Link
-            href="/vsmov?mode=list&slug=phim-bo&title=Phim%20B%E1%BB%99"
+            href="/kho-phim?mode=list&slug=phim-bo&title=Phim%20B%E1%BB%99"
             className="shrink-0 rounded-lg px-3 py-1.5 text-slate-200 transition hover:bg-white/5 hover:text-white"
           >
             Phim Bộ
           </Link>
           <Link
-            href="/vsmov?mode=list&slug=hoat-hinh&title=Ho%E1%BA%A1t%20H%C3%ACnh"
+            href="/kho-phim?mode=list&slug=hoat-hinh&title=Ho%E1%BA%A1t%20H%C3%ACnh"
             className="shrink-0 rounded-lg px-3 py-1.5 text-slate-200 transition hover:bg-white/5 hover:text-white"
           >
             Hoạt Hình
@@ -197,7 +197,7 @@ export function Navbar() {
                 {menus.genres.map((g) => (
                   <Link
                     key={g.slug}
-                    href={`/vsmov?mode=genre&slug=${encodeURIComponent(g.slug)}&title=${encodeURIComponent(g.name)}`}
+                    href={`/kho-phim?mode=genre&slug=${encodeURIComponent(g.slug)}&title=${encodeURIComponent(g.name)}`}
                     onClick={() => setOpenMenu(null)}
                     className="truncate rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-[#00CC4C]"
                   >
@@ -228,7 +228,7 @@ export function Navbar() {
                 {menus.countries.map((c) => (
                   <Link
                     key={c.slug}
-                    href={`/vsmov?mode=country&slug=${encodeURIComponent(c.slug)}&title=${encodeURIComponent(c.name)}`}
+                    href={`/kho-phim?mode=country&slug=${encodeURIComponent(c.slug)}&title=${encodeURIComponent(c.name)}`}
                     onClick={() => setOpenMenu(null)}
                     className="truncate rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-[#00CC4C]"
                   >
@@ -240,7 +240,7 @@ export function Navbar() {
           </div>
 
           <Link
-            href="/vsmov?mode=list&slug=subteam&title=Subteam"
+            href="/kho-phim?mode=list&slug=subteam&title=Subteam"
             className="shrink-0 rounded-lg px-3 py-1.5 font-bold text-[#00CC4C] transition hover:bg-white/5 hover:text-emerald-300"
           >
             Subteam
@@ -276,14 +276,14 @@ export function Navbar() {
             {openMenu === 'more' && (
               <div className="absolute right-0 top-full mt-1 w-56 rounded-xl border border-white/10 bg-[#141821]/95 p-2 shadow-2xl backdrop-blur">
                 <Link
-                  href="/vsmov?mode=list&slug=phim-moi-cap-nhat&type=tvshows&title=TV%20Shows"
+                  href="/kho-phim?mode=list&slug=phim-moi-cap-nhat&type=tvshows&title=TV%20Shows"
                   onClick={() => setOpenMenu(null)}
                   className="block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-white/10"
                 >
                   TV Shows
                 </Link>
                 <Link
-                  href="/vsmov?mode=year&slug=2025&title=N%C4%83m%202025"
+                  href="/kho-phim?mode=year&slug=2025&title=N%C4%83m%202025"
                   onClick={() => setOpenMenu(null)}
                   className="block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-white/10"
                 >

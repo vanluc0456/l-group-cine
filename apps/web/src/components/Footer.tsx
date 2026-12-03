@@ -16,22 +16,22 @@ export function Footer() {
           <h3 className="font-bold text-white">Danh mục chính</h3>
           <ul className="space-y-1.5">
             <li>
-              <Link href="/vsmov?mode=list&slug=phim-moi-cap-nhat&type=single&title=Phim%20L%E1%BA%BB" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim?mode=list&slug=phim-moi-cap-nhat&type=single&title=Phim%20L%E1%BA%BB" className="hover:text-[#00CC4C]">
                 Phim Lẻ Tuyển Chọn
               </Link>
             </li>
             <li>
-              <Link href="/vsmov?mode=list&slug=phim-moi-cap-nhat&type=series&title=Phim%20B%E1%BB%99" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim?mode=list&slug=phim-moi-cap-nhat&type=series&title=Phim%20B%E1%BB%99" className="hover:text-[#00CC4C]">
                 Phim Bộ Đang Hot
               </Link>
             </li>
             <li>
-              <Link href="/vsmov?mode=list&slug=phim-moi-cap-nhat&type=hoathinh&title=Ho%E1%BA%A1t%20H%C3%ACnh" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim?mode=list&slug=phim-moi-cap-nhat&type=hoathinh&title=Ho%E1%BA%A1t%20H%C3%ACnh" className="hover:text-[#00CC4C]">
                 Hoạt Hình &amp; Anime
               </Link>
             </li>
             <li>
-              <Link href="/vsmov?mode=list&slug=subteam&title=Subteam" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim?mode=list&slug=subteam&title=Subteam" className="hover:text-[#00CC4C]">
                 Subteam Độc Quyền
               </Link>
             </li>
@@ -42,22 +42,22 @@ export function Footer() {
           <h3 className="font-bold text-white">Thể loại phổ biến</h3>
           <ul className="space-y-1.5">
             <li>
-              <Link href="/vsmov?mode=genre&slug=hanh-dong&title=H%C3%A0nh%20%C4%90%E1%BB%99ng" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim?mode=genre&slug=hanh-dong&title=H%C3%A0nh%20%C4%90%E1%BB%99ng" className="hover:text-[#00CC4C]">
                 Phim Hành Động
               </Link>
             </li>
             <li>
-              <Link href="/vsmov?mode=genre&slug=tinh-cam&title=T%C3%ACnh%20C%E1%BA%A3m" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim?mode=genre&slug=tinh-cam&title=T%C3%ACnh%20C%E1%BA%A3m" className="hover:text-[#00CC4C]">
                 Phim Tình Cảm
               </Link>
             </li>
             <li>
-              <Link href="/vsmov?mode=genre&slug=co-trang&title=C%E1%BB%95%20Trang" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim?mode=genre&slug=co-trang&title=C%E1%BB%95%20Trang" className="hover:text-[#00CC4C]">
                 Phim Cổ Trang
               </Link>
             </li>
             <li>
-              <Link href="/vsmov?mode=genre&slug=kinh-di&title=Kinh%20D%E1%BB%8B" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim?mode=genre&slug=kinh-di&title=Kinh%20D%E1%BB%8B" className="hover:text-[#00CC4C]">
                 Phim Kinh Dị
               </Link>
             </li>
@@ -83,7 +83,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/vsmov" className="hover:text-[#00CC4C]">
+              <Link href="/kho-phim" className="hover:text-[#00CC4C]">
                 Duyệt Kho 21.800+ Phim
               </Link>
             </li>
