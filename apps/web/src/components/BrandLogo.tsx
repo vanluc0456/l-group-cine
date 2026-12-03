@@ -5,79 +5,78 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ size = 'md' }: BrandLogoProps) {
-  const iconSize = size === 'sm' ? 36 : 44;
+  const iconSize = size === 'sm' ? 34 : 42;
 
   return (
     <Link
       href="/"
-      className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap select-none sm:gap-3"
-      aria-label="Rạp Phim 4K - Trang chủ"
+      className="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap select-none"
+      aria-label="Rạp Phim 4K - Design by Văn Lực"
     >
       <svg
         width={iconSize}
         height={iconSize}
-        viewBox="0 0 44 44"
+        viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0 drop-shadow-[0_4px_12px_rgba(0,204,76,0.28)] transition-transform duration-200 group-hover:scale-105"
+        className="shrink-0 drop-shadow-[0_6px_18px_rgba(255,46,76,0.32)] transition-transform duration-300 group-hover:scale-105"
       >
         <defs>
-          <linearGradient id="rp4k-bg" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#161D2E" />
-            <stop offset="1" stopColor="#090C14" />
+          <linearGradient id="cine-shell" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#1A1F2E" />
+            <stop offset="1" stopColor="#090B10" />
           </linearGradient>
-          <linearGradient id="rp4k-stroke" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#00CC4C" />
-            <stop offset="1" stopColor="#F59E0B" />
+          <linearGradient id="cine-rim" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#FF3B5C" stopOpacity="0.85" />
+            <stop offset="0.5" stopColor="#FF8A00" stopOpacity="0.65" />
+            <stop offset="1" stopColor="#00CC4C" stopOpacity="0.85" />
           </linearGradient>
-          <linearGradient id="rp4k-play" x1="16" y1="15" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+          <linearGradient id="cine-prism-1" x1="15" y1="12" x2="36" y2="28" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#FF2E54" />
+            <stop offset="1" stopColor="#FF8A00" />
+          </linearGradient>
+          <linearGradient id="cine-prism-2" x1="15" y1="22" x2="35" y2="36" gradientUnits="userSpaceOnUse">
             <stop stopColor="#00E655" />
-            <stop offset="1" stopColor="#00A83E" />
+            <stop offset="1" stopColor="#00B4D8" />
           </linearGradient>
         </defs>
 
-        {/* Outer rounded cinema badge */}
-        <rect x="2" y="2" width="40" height="40" rx="11" fill="url(#rp4k-bg)" stroke="url(#rp4k-stroke)" strokeWidth="2.2" />
+        {/* Sleek dark cinema squircle */}
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#cine-shell)" stroke="url(#cine-rim)" strokeWidth="1.75" />
 
-        {/* Clapperboard top bar */}
-        <path d="M4 11.5C4 6.8 6.8 4 11.5 4H32.5C37.2 4 40 6.8 40 11.5V13.5H4V11.5Z" fill="#1E293B" />
-        <path d="M10 4L14.5 13.5H10.5L6 4H10Z" fill="#00CC4C" fillOpacity="0.85" />
-        <path d="M19.5 4L24 13.5H20L15.5 4H19.5Z" fill="#F59E0B" fillOpacity="0.9" />
-        <path d="M29 4L33.5 13.5H29.5L25 4H29Z" fill="#00CC4C" fillOpacity="0.85" />
+        {/* Subtle projector glow */}
+        <circle cx="24" cy="24" r="14" fill="#FF2E54" fillOpacity="0.08" />
 
-        {/* Center glowing Play triangle */}
+        {/* Dual-layered studio Play Prism (anamorphic light refraction look) */}
         <path
-          d="M17.5 18.8C17.5 17.6 18.8 16.9 19.8 17.5L29.2 23.2C30.2 23.8 30.2 25.2 29.2 25.8L19.8 31.5C18.8 32.1 17.5 31.4 17.5 30.2V18.8Z"
-          fill="url(#rp4k-play)"
+          d="M17 13.8C17 12.6 18.3 11.9 19.3 12.5L34.2 21.7C35.2 22.3 35.2 23.7 34.2 24.3L19.3 33.5C18.3 34.1 17 33.4 17 32.2V13.8Z"
+          fill="url(#cine-prism-1)"
         />
-
-        {/* Mini 4K pill at bottom right */}
-        <rect x="25.5" y="28.5" width="14.5" height="9.5" rx="3" fill="#F59E0B" />
-        <text
-          x="32.75"
-          y="35.3"
-          textAnchor="middle"
-          fill="#090B10"
-          fontSize="6.5"
-          fontWeight="900"
-          fontFamily="system-ui, -apple-system, sans-serif"
-        >
-          4K
-        </text>
+        <path
+          d="M17 22.2L29.6 25.2L19.3 33.5C18.3 34.1 17 33.4 17 32.2V22.2Z"
+          fill="url(#cine-prism-2)"
+          fillOpacity="0.88"
+        />
+        {/* Crisp inner light highlight */}
+        <path
+          d="M19 15.8L30.5 23L19 30.2V15.8Z"
+          fill="white"
+          fillOpacity="0.16"
+        />
       </svg>
 
-      <span className="flex flex-col leading-none">
+      <span className="flex flex-col justify-center leading-none">
         <span
-          className={`flex items-center gap-1.5 font-black tracking-tight text-white ${
-            size === 'sm' ? 'text-base sm:text-lg' : 'text-lg sm:text-2xl'
+          className={`flex items-baseline gap-1.5 font-black tracking-tight ${
+            size === 'sm' ? 'text-[17px]' : 'text-xl sm:text-[23px]'
           }`}
         >
-          <span>Rạp Phim</span>
-          <span className="rounded-md bg-gradient-to-r from-amber-400 to-amber-500 px-1.5 py-0.5 text-[11px] font-black tracking-wide text-black sm:text-xs">
+          <span className="text-white">RẠP PHIM</span>
+          <span className="bg-gradient-to-r from-[#FF3B5C] via-[#FF8A00] to-[#00E655] bg-clip-text text-transparent">
             4K
           </span>
         </span>
-        <span className="mt-1 text-[10px] font-semibold tracking-wider text-emerald-400/90">
+        <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.22em] text-slate-400">
           Design by Văn Lực
         </span>
       </span>
