@@ -2,7 +2,6 @@ import type { FastifyInstance } from 'fastify';
 import type { MediaItemDTO, StreamSourceDTO } from '@cineflow/shared-types';
 
 const PHIM_API = 'https://phimapi.com';
-const VSMOV_API = 'https://vsmov.com/api';
 
 interface MenuItem {
   _id: string | number;
@@ -126,26 +125,10 @@ export async function fetchVsmovMenus() {
     }
   };
 
-  const [phimGenres, phimCountries, vsGenres, vsCountries] = await Promise.all([
+  const [genres, countries] = await Promise.all([
     fetchMenu(`${PHIM_API}/the-loai`),
     fetchMenu(`${PHIM_API}/quoc-gia`),
-    fetchMenu(`${VSMOV_API}/the-loai`),
-    fetchMenu(`${VSMOV_API}/quoc-gia`),
   ]);
-
-  const dedupeMenus = (a: MenuItem[], b: MenuItem[]) => {
-    const seen = new Set<string>();
-    const out: MenuItem[] = [];
-    for (const m of [...a, ...b]) {
-      if (!m.slug || seen.has(m.slug)) continue;
-      seen.add(m.slug);
-      out.push(m);
-    }
-    return out;
-  };
-
-  const genres = dedupeMenus(phimGenres, vsGenres);
-  const countries = dedupeMenus(phimCountries, vsCountries);
 
   const currentYear = new Date().getFullYear();
   const years: MenuItem[] = [];
@@ -225,61 +208,6 @@ async function fetchFromPhimApi(params: {
   };
 }
 
-async function fetchFromVsmov(params: {
-  mode: string;
-  slug?: string;
-  q?: string;
-  page: number;
-  limit: number;
-  type?: string;
-  year?: string;
-  country?: string;
-  category?: string;
-}) {
-  let endpoint = '/danh-sach/phim-moi-cap-nhat';
-  const qs = new URLSearchParams({ page: String(params.page), limit: String(params.limit) });
-
-  if (params.mode === 'search' && params.q?.trim()) {
-    endpoint = '/tim-kiem';
-    qs.set('keyword', params.q.trim());
-  } else if (params.mode === 'genre' && params.slug) {
-    endpoint = `/the-loai/${encodeURIComponent(params.slug)}`;
-  } else if (params.mode === 'country' && params.slug) {
-    endpoint = `/quoc-gia/${encodeURIComponent(params.slug)}`;
-  } else if (params.mode === 'year' && params.slug) {
-    endpoint = `/nam/${encodeURIComponent(params.slug)}`;
-  } else if (params.mode === 'list' && params.slug) {
-    if (params.slug === 'hoat-hinh') {
-      endpoint = '/the-loai/hoat-hinh';
-    } else {
-      endpoint = `/danh-sach/${encodeURIComponent(params.slug)}`;
-    }
-  }
-
-  if (params.type && params.type !== 'all') qs.set('type', params.type);
-  if (params.year) qs.set('year', params.year);
-  if (params.country) qs.set('country', params.country);
-  if (params.category) qs.set('category', params.category);
-
-  const res = await fetch(`${VSMOV_API}${endpoint}?${qs.toString()}`, {
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!res.ok) return { items: [] as MediaItemDTO[], totalItems: 0, totalPages: 1 };
-
-  const json = (await res.json()) as {
-    pathImage?: string;
-    items?: RawMovieListItem[];
-    pagination?: { totalItems?: number; totalPages?: number };
-  };
-
-  const rawItems = json.items ?? [];
-  return {
-    items: rawItems.map((item) => mapListItem(item, json.pathImage)),
-    totalItems: json.pagination?.totalItems ?? rawItems.length,
-    totalPages: json.pagination?.totalPages ?? 1,
-  };
-}
-
 export async function fetchVsmovList(params: {
   mode?: string;
   slug?: string;
@@ -297,30 +225,13 @@ export async function fetchVsmovList(params: {
   const page = Math.max(1, params.page || 1);
   const limit = Math.min(48, Math.max(1, params.limit || 24));
 
-  // Subteam là danh mục đặc thù của VSMOV
-  if (mode === 'list' && params.slug === 'subteam') {
-    const vs = await fetchFromVsmov({ ...params, mode, page, limit });
-    return {
-      items: deduplicateMediaItems(vs.items, []),
-      pagination: {
-        totalItems: vs.totalItems,
-        totalItemsPerPage: limit,
-        currentPage: page,
-        totalPages: vs.totalPages,
-      },
-    };
-  }
+  const phimData = await fetchFromPhimApi({ ...params, mode, page, limit }).catch(() => ({
+    items: [] as MediaItemDTO[],
+    totalItems: 0,
+    totalPages: 1,
+  }));
 
-  // Gọi song song 2 nguồn và lọc trùng (ưu tiên phimapi.com có link_m3u8)
-  const [phimRes, vsRes] = await Promise.allSettled([
-    fetchFromPhimApi({ ...params, mode, page, limit }),
-    fetchFromVsmov({ ...params, mode, page, limit }),
-  ]);
-
-  const phimData = phimRes.status === 'fulfilled' ? phimRes.value : { items: [], totalItems: 0, totalPages: 1 };
-  const vsData = vsRes.status === 'fulfilled' ? vsRes.value : { items: [], totalItems: 0, totalPages: 1 };
-
-  const merged = deduplicateMediaItems(phimData.items, vsData.items).slice(0, limit);
+  const merged = deduplicateMediaItems(phimData.items, []).slice(0, limit);
 
   if (params.sort === 'year_desc') {
     merged.sort((a, b) => (b.releaseYear ?? 0) - (a.releaseYear ?? 0));
@@ -331,10 +242,10 @@ export async function fetchVsmovList(params: {
   return {
     items: merged,
     pagination: {
-      totalItems: Math.max(phimData.totalItems, vsData.totalItems, merged.length),
+      totalItems: Math.max(phimData.totalItems, merged.length),
       totalItemsPerPage: limit,
       currentPage: page,
-      totalPages: Math.max(phimData.totalPages, vsData.totalPages, 1),
+      totalPages: Math.max(phimData.totalPages, 1),
     },
   };
 }
@@ -443,30 +354,7 @@ async function fetchMovieDetailFromHost(
 }
 
 export async function fetchVsmovDetailBySlug(slug: string): Promise<MediaItemDTO | null> {
-  const [primary, backup] = await Promise.all([
-    fetchMovieDetailFromHost(PHIM_API, slug, 'primary'),
-    fetchMovieDetailFromHost(VSMOV_API, slug, 'backup'),
-  ]);
-
-  const base = primary || backup;
-  if (!base) return null;
-
-  // Gộp nguồn phát từ 2 nguồn và lọc trùng streamUrl, ưu tiên HLS sạch logo lên trước
-  const seenUrls = new Set<string>();
-  const combinedSources: StreamSourceDTO[] = [];
-  for (const src of [...(primary?.sources ?? []), ...(backup?.sources ?? [])]) {
-    if (!src.streamUrl || seenUrls.has(src.streamUrl)) continue;
-    seenUrls.add(src.streamUrl);
-    combinedSources.push(src);
-  }
-
-  return {
-    ...base,
-    posterUrl: primary?.posterUrl || backup?.posterUrl || null,
-    backdropUrl: primary?.backdropUrl || backup?.backdropUrl || null,
-    overview: primary?.overview || backup?.overview || null,
-    sources: combinedSources,
-  };
+  return fetchMovieDetailFromHost(PHIM_API, slug, 'primary');
 }
 
 export async function vsmovRoutes(app: FastifyInstance) {
