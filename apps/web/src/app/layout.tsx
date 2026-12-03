@@ -14,10 +14,10 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'Rạp Phim 4K — Design by Văn Lực',
+  title: 'Rạp Phim 4K — Xem Phim Online Miễn Phí Chất Lượng Cao',
   description: 'Kho phim lẻ, phim bộ, hoạt hình, truyền hình trực tuyến miễn phí giao diện thuần Việt.',
   openGraph: {
-    title: 'Rạp Phim 4K — Design by Văn Lực',
+    title: 'Rạp Phim 4K — Xem Phim Online Miễn Phí',
     description: 'Xem phim lẻ, phim bộ, hoạt hình và truyền hình trực tuyến Việt Nam chất lượng cao.',
     locale: 'vi_VN',
     type: 'website',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rạp Phim 4K — Design by Văn Lực',
+    title: 'Rạp Phim 4K — Xem Phim Online Miễn Phí',
     description: 'Kho phim lẻ, phim bộ, hoạt hình và truyền hình trực tuyến miễn phí.',
   },
 };
