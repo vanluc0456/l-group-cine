@@ -49,7 +49,7 @@ export function HeroCarousel({ items }: HeroCarouselProps) {
   };
 
   return (
-    <section className="relative h-[380px] w-full overflow-hidden bg-[#0B0D12] sm:h-[480px] lg:h-[560px] 2xl:h-[640px]">
+    <section className="relative h-[320px] w-full overflow-hidden bg-[#0B0D12] sm:h-[440px] md:h-[490px] lg:h-[560px] 2xl:h-[640px]">
       {(current.backdropUrl || current.posterUrl) && (
         <img
           key={current.id}
@@ -63,8 +63,8 @@ export function HeroCarousel({ items }: HeroCarouselProps) {
       <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D12] via-[#0B0D12]/65 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D12] via-[#0B0D12]/20 to-transparent" />
 
-      <div className="absolute inset-0 mx-auto flex max-w-[1440px] items-end px-4 pb-12 sm:px-16 sm:pb-16">
-        <div className="max-w-xl space-y-3">
+      <div className="absolute inset-0 mx-auto flex max-w-[1440px] items-end px-4 pb-8 sm:px-14 sm:pb-14 lg:px-16 lg:pb-16">
+        <div className="max-w-xl space-y-2 sm:space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded bg-[#00CC4C] px-2 py-0.5 text-xs font-extrabold text-black">
               Miễn phí • Không quảng cáo
@@ -76,7 +76,7 @@ export function HeroCarousel({ items }: HeroCarouselProps) {
             )}
           </div>
 
-          <h1 className="text-3xl font-black tracking-tight text-white drop-shadow sm:text-5xl">
+          <h1 className="line-clamp-2 text-2xl font-black tracking-tight text-white drop-shadow sm:text-4xl lg:text-5xl">
             {current.title}
           </h1>
 

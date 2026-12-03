@@ -29,6 +29,7 @@ export function Navbar() {
   const router = useRouter();
   const { user, activeProfile, setActiveProfile, logout } = useAuth();
   const [search, setSearch] = useState('');
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<'genre' | 'country' | 'year' | 'more' | null>(null);
   const [menus, setMenus] = useState<{
@@ -111,6 +112,15 @@ export function Navbar() {
             />
           </form>
 
+          <button
+            type="button"
+            aria-label="Mở tìm kiếm"
+            onClick={() => setMobileSearchOpen((v) => !v)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-slate-200 sm:hidden"
+          >
+            <Search className="h-4 w-4" />
+          </button>
+
           <Link
             href="/watchlist"
             className="hidden shrink-0 flex-col items-center whitespace-nowrap text-xs text-slate-300 hover:text-white md:flex"
@@ -166,6 +176,42 @@ export function Navbar() {
           )}
         </div>
       </div>
+
+      {/* Thanh tìm kiếm mở rộng riêng cho Mobile */}
+      {mobileSearchOpen && (
+        <form
+          onSubmit={(e) => {
+            handleSearch(e);
+            setMobileSearchOpen(false);
+          }}
+          className="flex items-center gap-2 border-t border-white/10 bg-[#0B0D12]/95 px-4 py-2 sm:hidden"
+        >
+          <input
+            type="text"
+            autoFocus
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Tìm tên phim, diễn viên..."
+            className="flex-1 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#00CC4C] focus:outline-none"
+          />
+          <VoiceSearchButton
+            onResult={(text) => {
+              setSearch(text);
+              setMobileSearchOpen(false);
+              router.push(
+                `/vsmov?mode=search&q=${encodeURIComponent(text)}&title=${encodeURIComponent(`Tìm: ${text}`)}`,
+              );
+            }}
+            className="h-9 w-9 rounded-lg"
+          />
+          <button
+            type="submit"
+            className="rounded-lg bg-[#00CC4C] px-3 py-2 text-xs font-bold text-black"
+          >
+            Tìm
+          </button>
+        </form>
+      )}
 
       {/* Hàng 2: Thanh menu danh mục chữ to rõ ràng, không đè ô tìm kiếm */}
       <div className="border-t border-white/10 bg-[#0B0D12]/80">

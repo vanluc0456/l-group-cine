@@ -133,7 +133,7 @@ export default function WatchPage() {
         />
       )}
 
-      <div className={cinemaMode ? 'relative z-40' : ''}>
+      <div className={cinemaMode ? 'relative z-40 -mx-4 sm:mx-0' : '-mx-4 sm:mx-0'}>
         {activeSource ? (
           <WebPlayer
             source={activeSource}

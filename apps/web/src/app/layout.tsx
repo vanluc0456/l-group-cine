@@ -4,6 +4,7 @@ import './globals.css';
 import { AuthProvider } from '@/lib/authContext';
 import { Navbar } from '@/components/Navbar';
 import { MainWrapper } from '@/components/MainWrapper';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Footer } from '@/components/Footer';
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <MainWrapper>{children}</MainWrapper>
           <Footer />
+          <MobileBottomNav />
         </AuthProvider>
       </body>
     </html>

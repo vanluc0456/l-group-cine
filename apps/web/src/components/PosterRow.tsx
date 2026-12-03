@@ -65,7 +65,7 @@ export function PosterRow({ title, href, items, ranked = false }: PosterRowProps
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex gap-3.5 overflow-x-auto pb-4 pt-1"
+        className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 pt-1 sm:gap-3.5"
       >
         {items.map((media, idx) => (
           <PosterCard
