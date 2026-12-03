@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   Bookmark,
   ChevronDown,
@@ -16,7 +16,7 @@ import { useEffect, useState } from 'react';
 import { apiClient } from '@/lib/api';
 import { useAuth } from '@/lib/authContext';
 import { BrandLogo } from './BrandLogo';
-import { VoiceSearchButton } from './VoiceSearchButton';
+import { SearchAutocomplete } from './SearchAutocomplete';
 
 interface VsmovMenuOption {
   _id: string | number;
@@ -26,9 +26,7 @@ interface VsmovMenuOption {
 
 export function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const { user, activeProfile, setActiveProfile, logout } = useAuth();
-  const [search, setSearch] = useState('');
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<'genre' | 'country' | 'year' | 'more' | null>(null);
@@ -60,16 +58,6 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = search.trim();
-    router.push(
-      q
-        ? `/vsmov?mode=search&q=${encodeURIComponent(q)}&title=${encodeURIComponent(`Tìm: ${q}`)}`
-        : '/vsmov',
-    );
-  };
-
   const isHome = pathname === '/';
 
   return (
@@ -84,33 +72,7 @@ export function Navbar() {
         <BrandLogo />
 
         <div className="flex shrink-0 items-center gap-3">
-          <form onSubmit={handleSearch} className="relative hidden items-center gap-1.5 sm:flex">
-            <div className="relative">
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Tìm tên phim, diễn viên..."
-                className="w-56 rounded-lg border border-white/15 bg-white/10 py-2 pl-3.5 pr-9 text-sm text-white placeholder:text-slate-300 focus:border-[#00CC4C] focus:bg-black/60 focus:outline-none lg:w-72"
-              />
-              <button
-                type="submit"
-                aria-label="Tìm kiếm"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white"
-              >
-                <Search className="h-4 w-4" />
-              </button>
-            </div>
-            <VoiceSearchButton
-              onResult={(text) => {
-                setSearch(text);
-                router.push(
-                  `/vsmov?mode=search&q=${encodeURIComponent(text)}&title=${encodeURIComponent(`Tìm: ${text}`)}`,
-                );
-              }}
-              className="h-9 w-9 rounded-lg"
-            />
-          </form>
+          <SearchAutocomplete className="hidden w-64 sm:block lg:w-80" />
 
           <button
             type="button"
@@ -179,38 +141,12 @@ export function Navbar() {
 
       {/* Thanh tìm kiếm mở rộng riêng cho Mobile */}
       {mobileSearchOpen && (
-        <form
-          onSubmit={(e) => {
-            handleSearch(e);
-            setMobileSearchOpen(false);
-          }}
-          className="flex items-center gap-2 border-t border-white/10 bg-[#0B0D12]/95 px-4 py-2 sm:hidden"
-        >
-          <input
-            type="text"
+        <div className="border-t border-white/10 bg-[#0B0D12]/95 px-4 py-2 sm:hidden">
+          <SearchAutocomplete
             autoFocus
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Tìm tên phim, diễn viên..."
-            className="flex-1 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#00CC4C] focus:outline-none"
+            onNavigate={() => setMobileSearchOpen(false)}
           />
-          <VoiceSearchButton
-            onResult={(text) => {
-              setSearch(text);
-              setMobileSearchOpen(false);
-              router.push(
-                `/vsmov?mode=search&q=${encodeURIComponent(text)}&title=${encodeURIComponent(`Tìm: ${text}`)}`,
-              );
-            }}
-            className="h-9 w-9 rounded-lg"
-          />
-          <button
-            type="submit"
-            className="rounded-lg bg-[#00CC4C] px-3 py-2 text-xs font-bold text-black"
-          >
-            Tìm
-          </button>
-        </form>
+        </div>
       )}
 
       {/* Hàng 2: Thanh menu danh mục chữ to rõ ràng, không đè ô tìm kiếm */}
